@@ -1,0 +1,39 @@
+[project]
+name = "roundup"
+version = "0.1.0"
+description = "A content aggregator & digest builder: pull items from RSS/JSON sources on a schedule, dedupe and store them, and push out digests. (Skeleton.)"
+readme = "README.md"
+authors = [
+    { name = "mahiprime2001", email = "tarunmatta5669@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "apikit",
+    "taskq",
+    "notifykit",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+roundup = "roundup.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+]
+
+# Composed entirely from lower engine parts — apikit pulls, taskq schedules,
+# notifykit pushes the digest.
+[tool.uv.sources]
+apikit = { git = "https://github.com/ifleonlabs/apikit" }
+taskq = { git = "https://github.com/ifleonlabs/taskq" }
+notifykit = { git = "https://github.com/ifleonlabs/notifykit" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roundup"]
