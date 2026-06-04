@@ -72,6 +72,13 @@ class Store:
             r = conn.execute("SELECT * FROM sources WHERE name = ?", (name,)).fetchone()
         return Source(r["name"], r["url"], r["kind"], json.loads(r["config"])) if r else None
 
+    def delete_source(self, name: str) -> bool:
+        """Remove a source and its items. Returns True if the source existed."""
+        with self._connect() as conn:
+            conn.execute("DELETE FROM items WHERE source = ?", (name,))
+            cur = conn.execute("DELETE FROM sources WHERE name = ?", (name,))
+            return cur.rowcount > 0
+
     # --- items -------------------------------------------------------------
     def add_items(self, source_name: str, items: list[Item]) -> int:
         """Insert items, skipping ones already seen. Returns how many were new."""

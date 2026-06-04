@@ -23,7 +23,21 @@ cd roundup
 uv sync
 ```
 
-## Use it
+## Web app — one command
+
+roundup has a **React frontend** (Vite + TypeScript) over a FastAPI API. Run both together:
+
+```bash
+uv sync
+python dev.py                 # API on :8000 + Vite dev server on :5173
+# open http://127.0.0.1:5173  (first run installs the frontend deps)
+```
+
+Add RSS/JSON sources, hit **Refresh all**, browse the items feed, and **Build digest** (preview it, or send it to a webhook). `dev.py` proxies `/api` to the backend (no CORS); Ctrl+C stops both.
+
+For production: `cd frontend && npm install && npm run build`, then `uv run roundup serve` (FastAPI serves the built app at http://127.0.0.1:8000).
+
+## CLI
 
 ```bash
 roundup add-source hn https://news.ycombinator.com/rss
@@ -34,6 +48,7 @@ roundup refresh                 # pull new items from every source (dedup'd)
 roundup items --limit 10        # show what was aggregated
 roundup digest                  # build a digest (print it)
 roundup digest --webhook https://hooks.slack.com/…   # …and POST it
+roundup serve                   # just the web server
 ```
 
 ### Background refresh

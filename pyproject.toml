@@ -11,6 +11,8 @@ dependencies = [
     "apikit",
     "taskq",
     "notifykit",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
     "typer>=0.12.0",
     "rich>=13.0.0",
 ]
